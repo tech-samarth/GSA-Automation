@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Survey Autofill</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --border: #e0e3e7;
+      --text: #202124;
+      --muted: #5f6368;
+      --blue: #4285f4;
+      --blue-hover: #1a73e8;
+      --green: #34a853;
+      --red: #d93025;
+      --bmc: #bd5fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Outfit", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      width: 344px;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(66, 133, 244, 0.10) 0px, transparent 55%),
+        radial-gradient(at 100% 0%, rgba(234, 67, 53, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(251, 188, 5, 0.08) 0px, transparent 55%),
+        radial-gradient(at 0% 100%, rgba(52, 168, 83, 0.08) 0px, transparent 55%);
+      color: var(--text);
+    }
+
+    .topbar {
+      height: 3px;
+      background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc05, #34a853);
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e8f0fe;
+      color: var(--blue-hover);
+      border: 1px solid rgba(66, 133, 244, 0.25);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+
+    .field + .field {
+      margin-top: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.14);
+    }
+
+    .upload-btn {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px dashed #c4c9d0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .upload-btn:hover {
+      background: #eef3fd;
+      border-color: var(--blue);
+      color: var(--blue-hover);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button.action-btn {
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.action-btn:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-hover));
+      border-color: var(--blue-hover);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.25);
+    }
+
+    button.danger {
+      color: var(--red);
+      border-color: #f3c6c3;
+      background: #fff8f8;
+    }
+
+    button.danger:hover {
+      background: #fce8e6;
+    }
+
+    .status-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    #statusText {
+      display: none; /* mirrored in topbar pill */
+    }
+
+    #countText {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e8eaed;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .log {
+      max-height: 96px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid #eceff2;
+      border-radius: 8px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #3c4043;
+      white-space: pre-wrap;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .bmc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--bmc);
+      color: #ffffff;
+      border: 2px solid #000000;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .bmc-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .bmc-emoji {
+      background: #ffdd00;
+      border-radius: 6px;
+      padding: 1px 5px;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="container">
+    <div class="header">
+      <h2>Survey Autofill</h2>
+      <span id="statusPill" class="pill">Idle</span>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="ambEmail">Ambassador Email ID</label>
+        <input type="email" id="ambEmail" placeholder="ambassador@gmail.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="ambGid">Ambassador GID</label>
+        <input type="text" id="ambGid" placeholder="e.g. 5969">
+      </div>
+
+      <div class="field">
+        <label for="openUploadBtn">CSV File (headers: name,email,number)</label>
+        <button type="button" id="openUploadBtn" class="upload-btn">Choose CSV File</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="startBtn" class="action-btn primary">Start</button>
+      <button type="button" id="stopBtn" class="action-btn danger">Stop</button>
+      <button type="button" id="resetBtn" class="action-btn">Reset</button>
+    </div>
+
+    <div class="card" style="margin-bottom: 0;">
+      <div class="status-meta">
+        <span id="statusText" aria-hidden="true">Status: Idle</span>
+        <span style="color: var(--text);">Progress</span>
+        <span id="countText">0 / 0 submitted</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div id="logBox" class="log">Ready.</div>
+    </div>
+
+    <div class="footer">
+      <a
+        class="bmc-btn"
+        href="https://buymeacoffee.com/techsamarth"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-name="bmc-button"
+        data-slug="techsamarth"
+      >
+        <span class="bmc-emoji">🍕</span>
+        <span>Buy me a pizza</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

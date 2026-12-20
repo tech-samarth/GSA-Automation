@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Ambassador Survey Autofill",
+  "version": "1.0",
+  "description": "Automates filling and submitting the Product Trial Pre-Survey from a CSV.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://producttrialsurvey.geministudentambassador.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://producttrialsurvey.geministudentambassador.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
